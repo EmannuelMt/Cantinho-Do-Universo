@@ -1,0 +1,747 @@
+/* Navbar.css */
+:root {
+  --nav-bg: rgba(15, 23, 42, 0.95);
+  --nav-bg-scrolled: rgba(15, 23, 42, 0.98);
+  --nav-border: rgba(148, 163, 184, 0.1);
+  --nav-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  --nav-glow: rgba(139, 92, 246, 0.3);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-accent: #8b5cf6;
+  --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Reset e Base */
+.navbar {
+  position: relative;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: var(--nav-bg);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--nav-border);
+  transition: var(--transition-smooth);
+}
+
+.navbar.scrolled {
+  background: var(--nav-bg-scrolled);
+  box-shadow: var(--nav-shadow);
+  border-bottom-color: rgba(139, 92, 246, 0.2);
+}
+
+.navbar.menu-open {
+  background: var(--nav-bg-scrolled);
+}
+
+/* Background Elements */
+.nav-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.nav-shine {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.03) 50%,
+    transparent 70%
+  );
+  animation: shineRotate 8s linear infinite;
+  opacity: 0.5;
+}
+
+.nav-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at 50% 0%,
+    var(--nav-glow) 0%,
+    transparent 70%
+  );
+  opacity: 0.1;
+  transition: var(--transition-smooth);
+}
+
+.nav-particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.nav-particles::before {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  animation: particleFloat 6s ease-in-out infinite;
+  opacity: 0.3;
+}
+
+/* Container Principal */
+.nav-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+  position: relative;
+}
+
+/* Logo */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 1.5rem;
+  position: relative;
+  z-index: 10;
+  transition: var(--transition-smooth);
+}
+
+.nav-logo:hover {
+  transform: translateY(-2px);
+}
+
+.logo-icon {
+  position: relative;
+  font-size: 2rem;
+  color: var(--text-accent);
+  transition: var(--transition-smooth);
+}
+
+.logo-sparkle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 0;
+  height: 0;
+  background: rgba(139, 92, 246, 0.3);
+  border-radius: 50%;
+  transition: var(--transition-smooth);
+}
+
+.nav-logo:hover .logo-sparkle {
+  width: 40px;
+  height: 40px;
+}
+
+.logo-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 0;
+  height: 0;
+  background: radial-gradient(circle, var(--text-accent) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(10px);
+  transition: var(--transition-smooth);
+}
+
+.nav-logo:hover .logo-glow {
+  width: 50px;
+  height: 50px;
+}
+
+.logo-text {
+  background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.logo-accent {
+  background: linear-gradient(135deg, var(--text-accent) 0%, #c4b5fd 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.logo-badge {
+  background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: 0.5rem;
+  animation: badgePulse 3s ease-in-out infinite;
+}
+
+/* Menu Principal */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-item {
+  position: relative;
+  text-decoration: none;
+  color: var(--text-secondary);
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  transition: var(--transition-smooth);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow: hidden;
+}
+
+.nav-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--item-color, var(--text-accent)) 0%, transparent 100%);
+  opacity: 0;
+  transition: var(--transition-smooth);
+  border-radius: 12px;
+}
+
+.nav-item:hover {
+  color: var(--text-primary);
+  transform: translateY(-2px);
+}
+
+.nav-item:hover::before {
+  opacity: 0.1;
+}
+
+.nav-item.active {
+  color: var(--text-primary);
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+.nav-item.active::before {
+  opacity: 0.2;
+}
+
+/* Ícones do Menu */
+.nav-icon-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.nav-icon {
+  font-size: 1.1rem;
+  transition: var(--transition-smooth);
+  position: relative;
+  z-index: 2;
+}
+
+.icon-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 0;
+  height: 0;
+  background: var(--item-color, var(--text-accent));
+  border-radius: 50%;
+  opacity: 0;
+  transition: var(--transition-smooth);
+  filter: blur(8px);
+}
+
+.nav-item:hover .icon-glow {
+  width: 30px;
+  height: 30px;
+  opacity: 0.3;
+}
+
+.nav-item:hover .nav-icon {
+  transform: scale(1.2);
+  color: var(--item-color, var(--text-accent));
+}
+
+/* Texto do Menu */
+.nav-text {
+  font-weight: 600;
+  font-size: 0.9rem;
+  position: relative;
+  z-index: 2;
+  transition: var(--transition-smooth);
+}
+
+/* Indicador Ativo */
+.nav-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--item-color, var(--text-accent));
+  border-radius: 2px;
+  transition: var(--transition-smooth);
+  opacity: 0;
+}
+
+.nav-item.active .nav-indicator {
+  width: 20px;
+  opacity: 1;
+}
+
+/* Efeito Hover */
+.nav-hover-effect {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.5);
+  width: 100%;
+  height: 100%;
+  background: var(--item-color, var(--text-accent));
+  border-radius: 12px;
+  opacity: 0;
+  transition: var(--transition-smooth);
+  filter: blur(10px);
+}
+
+.nav-item:hover .nav-hover-effect {
+  opacity: 0.1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Sparkle Effect */
+.nav-sparkle {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  font-size: 0.6rem;
+  color: var(--item-color, var(--text-accent));
+  opacity: 0;
+  transform: scale(0);
+  transition: var(--transition-smooth);
+}
+
+.nav-item:hover .nav-sparkle {
+  opacity: 1;
+  transform: scale(1);
+  animation: sparkleTwinkle 2s ease-in-out infinite;
+}
+
+/* Elementos Extra */
+.nav-extra {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-heart {
+  position: relative;
+  color: #ef4444;
+  font-size: 1.2rem;
+  padding: 0.5rem;
+  border-radius: 10px;
+  transition: var(--transition-smooth);
+}
+
+.heart-pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 0;
+  height: 0;
+  border: 1px solid #ef4444;
+  border-radius: 50%;
+  animation: heartPulse 2s ease-out infinite;
+  opacity: 0;
+}
+
+.heart-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 0;
+  height: 0;
+  background: radial-gradient(circle, #ef4444 0%, transparent 70%);
+  border-radius: 50%;
+  transition: var(--transition-smooth);
+  filter: blur(8px);
+}
+
+.nav-heart:hover .heart-glow {
+  width: 40px;
+  height: 40px;
+}
+
+.nav-crown {
+  position: relative;
+  color: #f59e0b;
+  font-size: 1.2rem;
+  padding: 0.5rem;
+  border-radius: 10px;
+  transition: var(--transition-smooth);
+}
+
+.crown-shine {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  filter: blur(2px);
+  animation: crownShine 3s ease-in-out infinite;
+}
+
+/* Botão Toggle Mobile */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  border-radius: 12px;
+  color: var(--text-primary);
+  cursor: pointer;
+  position: relative;
+  z-index: 1000;
+  transition: var(--transition-smooth);
+}
+
+.nav-toggle:hover {
+  background: rgba(139, 92, 246, 0.2);
+  transform: scale(1.05);
+}
+
+.toggle-icon {
+  font-size: 1.3rem;
+  transition: var(--transition-smooth);
+}
+
+.toggle-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 0;
+  height: 0;
+  background: radial-gradient(circle, var(--text-accent) 0%, transparent 70%);
+  border-radius: 50%;
+  transition: var(--transition-smooth);
+  filter: blur(10px);
+}
+
+.nav-toggle:hover .toggle-glow {
+  width: 60px;
+  height: 60px;
+}
+
+.toggle-pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 0;
+  height: 0;
+  border: 1px solid var(--text-accent);
+  border-radius: 50%;
+  opacity: 0;
+  transition: var(--transition-smooth);
+}
+
+.nav-toggle.active .toggle-pulse {
+  width: 50px;
+  height: 50px;
+  opacity: 0.3;
+  animation: togglePulse 2s ease-in-out infinite;
+}
+
+/* Overlay Mobile */
+.nav-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition-smooth);
+  z-index: 999;
+}
+
+.nav-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.overlay-shine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    transparent 0%,
+    rgba(139, 92, 246, 0.1) 50%,
+    transparent 100%
+  );
+  animation: overlayShine 6s ease-in-out infinite;
+}
+
+.overlay-particles::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+}
+
+/* Efeito de Partículas */
+.nav-particle-effect {
+  position: absolute;
+  pointer-events: none;
+  z-index: 999;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--particle-color, var(--text-accent));
+  border-radius: 50%;
+  animation: particleBurst 1s ease-out forwards;
+  opacity: 0;
+}
+
+.item-particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.item-particles::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 2px;
+  background: var(--item-color, var(--text-accent));
+  border-radius: 50%;
+  opacity: 0;
+  transition: var(--transition-smooth);
+}
+
+.nav-item:hover .item-particles::before {
+  animation: itemParticle 2s ease-in-out infinite;
+}
+
+/* Indicador de Scroll */
+.scroll-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--text-accent), #a78bfa, var(--text-accent));
+  opacity: 0;
+  transition: var(--transition-smooth);
+}
+
+.scroll-indicator.visible {
+  width: 100%;
+  opacity: 1;
+}
+
+/* Animações */
+@keyframes shineRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes particleFloat {
+  0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0; }
+  50% { transform: translateY(-20px) translateX(10px); opacity: 0.5; }
+}
+
+@keyframes badgePulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 10px rgba(139, 92, 246, 0.3); }
+  50% { transform: scale(1.05); box-shadow: 0 0 20px rgba(139, 92, 246, 0.5); }
+}
+
+@keyframes heartPulse {
+  0% { width: 0; height: 0; opacity: 0.7; }
+  100% { width: 40px; height: 40px; opacity: 0; }
+}
+
+@keyframes crownShine {
+  0%, 100% { opacity: 0; transform: scale(0.5); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes sparkleTwinkle {
+  0%, 100% { opacity: 0.5; transform: scale(1) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.2) rotate(180deg); }
+}
+
+@keyframes togglePulse {
+  0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 0.6; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+@keyframes overlayShine {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes particleBurst {
+  0% { transform: translate(0, 0) scale(0); opacity: 1; }
+  100% { transform: translate(var(--tx, 0), var(--ty, -50px)) scale(1); opacity: 0; }
+}
+
+@keyframes itemParticle {
+  0%, 100% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+  50% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+}
+
+/* Responsive Design */
+@media (max-width: 968px) {
+  .nav-container {
+    padding: 0 1.5rem;
+  }
+  
+  .nav-menu {
+    position: fixed;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 80px);
+    background: var(--nav-bg-scrolled);
+    backdrop-filter: blur(20px);
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 2rem;
+    gap: 1rem;
+    transform: translateX(-100%);
+    transition: var(--transition-smooth);
+    z-index: 998;
+  }
+  
+  .nav-menu.active {
+    transform: translateX(0);
+  }
+  
+  .nav-item {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 1.25rem 1.5rem;
+    font-size: 1.1rem;
+  }
+  
+  .nav-toggle {
+    display: flex;
+  }
+  
+  .nav-extra {
+    display: none;
+  }
+  
+  .logo-badge {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-container {
+    padding: 0 1rem;
+    height: 70px;
+  }
+  
+  .nav-logo {
+    font-size: 1.25rem;
+  }
+  
+  .logo-icon {
+    font-size: 1.75rem;
+  }
+  
+  .nav-menu {
+    top: 70px;
+    height: calc(100vh - 70px);
+    padding: 1.5rem;
+  }
+  
+  .nav-item {
+    padding: 1rem 1.25rem;
+    font-size: 1rem;
+  }
+}
+
+/* Acessibilidade */
+@media (prefers-reduced-motion: reduce) {
+  .navbar,
+  .nav-item,
+  .nav-logo,
+  .nav-toggle {
+    transition: none;
+  }
+  
+  .nav-shine,
+  .heart-pulse,
+  .crown-shine,
+  .toggle-pulse {
+    animation: none;
+  }
+}
+
+/* Suporte para Dark/Light mode */
+@media (prefers-color-scheme: light) {
+  :root {
+    --nav-bg: rgba(255, 255, 255, 0.95);
+    --nav-bg-scrolled: rgba(255, 255, 255, 0.98);
+    --nav-border: rgba(0, 0, 0, 0.1);
+    --text-primary: #1e293b;
+    --text-secondary: #475569;
+    --text-accent: #7c3aed;
+  }
+}
